@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quay Lì Xì Tết</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #100e16;
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+.game {
+    width: 525px;
+    max-width: 95%;
+    padding: 15px;
+    background: #100e16;
+    border: 1px solid #493038;
+    border-radius: 14px;
+    box-shadow: 0 5px 25px #0008;
+}
+
+.header {
+    font-size: 17px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.result {
+    width: 100%;
+    min-height: 165px;
+    border: 1px solid #713238;
+    border-radius: 13px;
+    background: linear-gradient(145deg, #2b1017, #481619);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px 10px;
+    overflow: hidden;
+}
+
+.result-title {
+    color: #ffcf58;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.result-money {
+    font-size: 55px;
+    font-weight: 900;
+    color: #ffdc65;
+    margin: 13px 0;
+    text-shadow: 0 0 20px #ff9d25;
+}
+
+.result-message {
+    font-size: 13px;
+    color: #e8b7a0;
+}
+
+button {
+    width: 100%;
+    margin-top: 13px;
+    padding: 14px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #9c2024, #b16a12);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    filter: brightness(1.2);
+    transform: scale(1.01);
+}
+
+button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.result.spinning .result-money {
+    animation: pulse 0.15s infinite alternate;
+}
+
+.result.winner {
+    animation: winner 0.6s ease;
+}
+
+@keyframes pulse {
+    from {
+        transform: scale(0.95);
+        opacity: 0.7;
+    }
+    to {
+        transform: scale(1.08);
+        opacity: 1;
+    }
+}
+
+@keyframes winner {
+    0% {
+        transform: scale(0.9);
+    }
+    60% {
+        transform: scale(1.04);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@media(max-width: 400px) {
+    .result-money {
+        font-size: 45px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="game">
+
+    <div class="header">🧧 Quay lì xì Tết</div>
+
+    <!-- BẢNG HIỂN THỊ TIỀN TRÚNG -->
+    <div class="result" id="result">
+
+        <div class="result-title" id="resultTitle">
+            🧧 LÌ XÌ MAY MẮN 🧧
+        </div>
+
+        <div class="result-money" id="resultMoney">
+            ?
+        </div>
+
+        <div class="result-message" id="resultMessage">
+            Nhấn nút bên dưới để nhận lì xì!
+        </div>
+
+    </div>
+
+    <button id="spinBtn" onclick="spin()">
+        🧧 QUAY LÌ XÌ
+    </button>
+
+</div>
+
+<script>
+
+// ==============================
+// CẤU HÌNH TỶ LỆ TRÚNG THƯỞNG
+// ==============================
+
+const prizes = [
+    { value: 5000, weight: 50 },
+    { value: 10000, weight: 30 },
+    { value: 20000, weight: 15 },
+    { value: 50000, weight: 4 },
+    { value: 100000, weight: 1 }
+];
+
+// ==============================
+// CHỌN GIẢI THƯỞNG NGẪU NHIÊN
+// ==============================
+
+function getPrize() {
+
+    const total = prizes.reduce(
+        (sum, prize) => sum + prize.weight, 0
+    );
+
+    let random = Math.random() * total;
+
+    for (const prize of prizes) {
+
+        random -= prize.weight;
+
+        if (random < 0) {
+            return prize.value;
+        }
+    }
+
+    return prizes[0].value;
+}
+
+// ==============================
+// ĐỊNH DẠNG TIỀN
+// ==============================
+
+function formatMoney(value) {
+
+    return value.toLocaleString("vi-VN") + "đ";
+
+}
+
+// ==============================
+// QUAY LÌ XÌ
+// ==============================
+
+let isSpinning = false;
+
+function spin() {
+
+    if (isSpinning) return;
+
+    isSpinning = true;
+
+    const button = document.getElementById("spinBtn");
+    const result = document.getElementById("result");
+    const money = document.getElementById("resultMoney");
+    const title = document.getElementById("resultTitle");
+    const message = document.getElementById("resultMessage");
+
+    // Khóa nút khi đang quay
+    button.disabled = true;
+    button.textContent = "ĐANG QUAY...";
+
+    // Chuẩn bị hiệu ứng
+    result.classList.remove("winner");
+    result.classList.add("spinning");
+
+    title.textContent = "🧧 ĐANG MỞ LÌ XÌ 🧧";
+    message.textContent = "Chờ đón vận may của bạn nhé!";
+
+    // Chọn kết quả cuối cùng
+    const finalPrize = getPrize();
+
+    const displayPrizes = [
+        5000, 10000, 20000, 50000, 100000
+    ];
+
+    let count = 0;
+    let delay = 60;
+
+    function animate() {
+
+        // Hiển thị số tiền ngẫu nhiên
+        const randomPrize = displayPrizes[
+            Math.floor(Math.random() * displayPrizes.length)
+        ];
+
+        money.textContent = formatMoney(randomPrize);
+
+        count++;
+
+        // Tăng thời gian giữa các lần đổi số
+        delay += 12;
+
+        if (count < 25) {
+
+            setTimeout(animate, delay);
+
+        } else {
+
+    // Hiển thị kết quả cuối cùng
+    money.textContent = formatMoney(finalPrize);
+
+    result.classList.remove("spinning");
+    result.classList.add("winner");
+
+    if (finalPrize <= 10000) {
+
+        title.textContent = "🧧 CHÚC MỪNG BẠN 🧧";
+        message.textContent = "Chúc bạn may mắn nhé! ❤️";
+
+    } else {
+
+        title.textContent = "🎉 CHÚC MỪNG BẠN 🎉";
+        message.textContent =
+            "Chúc bạn năm mới may mắn, phát tài phát lộc!";
+
+    }
+
+    button.disabled = false;
+    button.textContent = "🧧 QUAY LÌ XÌ LẠI";
+
+    isSpinning = false;
+}
+    }
+
+    animate();
+}
+
+</script>
+
+</body>
+</html>
