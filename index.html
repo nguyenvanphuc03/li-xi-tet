@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#a90016">
+<title>Bốc Lì Xì - Chúc Mừng Năm Mới 2027</title>
+<style>
+:root{--red:#a90016;--gold:#ffd76a;--cream:#fff4d8}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff8e8;background:radial-gradient(circle at 50% 30%,#ed5a35 0,#a90016 48%,#54000b 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:radial-gradient(#ffd76a 1px,transparent 1px);background-size:23px 23px}
+.wrap{width:min(100% - 28px,720px);margin:auto;padding:28px 0 36px;text-align:center;position:relative}
+.top{font-size:14px;letter-spacing:3px;color:#ffe4a0;font-weight:800}
+h1{font-size:clamp(36px,8vw,66px);line-height:1.05;margin:12px 0;color:#fff4ce;text-shadow:0 4px 0 #9d260b,0 8px 22px #4c0009}
+.sub{font-size:clamp(15px,3.5vw,19px);color:#ffe7b0;margin:12px auto 24px}
+.decor{font-size:clamp(28px,7vw,48px);letter-spacing:8px;margin:10px 0}
+.game{background:linear-gradient(145deg,#fff4d9,#ffdfa0);color:#8d1015;border:5px solid #f5c65b;border-radius:28px;padding:clamp(18px,5vw,34px);box-shadow:0 18px 45px #39000988;max-width:540px;margin:0 auto}
+.game h2{margin:0 0 8px;font-size:clamp(23px,5vw,31px)}
+.hint{margin:0 0 20px;color:#9b3c21}
+.envelope{width:clamp(145px,42vw,210px);height:150px;margin:10px auto 22px;position:relative;cursor:pointer;border:3px solid #ffda72;border-radius:12px;background:linear-gradient(145deg,#f43c30,#b9001c);box-shadow:0 9px 0 #8c0015,0 16px 25px #8a2b1755;display:grid;place-items:center;transition:transform .2s;touch-action:manipulation}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49%,#ffcc58 50%,transparent 52%),linear-gradient(215deg,transparent 49%,#ffcc58 50%,transparent 52%);border-radius:9px}
+.envelope:after{content:"";position:absolute;top:0;left:0;right:0;margin:auto;width:0;height:0;border-left:calc(clamp(145px,42vw,210px)/2 - 4px) solid transparent;border-right:calc(clamp(145px,42vw,210px)/2 - 4px) solid transparent;border-top:70px solid #e92728;filter:drop-shadow(0 2px 1px #ffdb79)}
+.envelope span{z-index:2;margin-top:34px;width:58px;height:58px;border:3px solid #ffdc7d;border-radius:50%;background:#c6001c;color:#ffe18a;font-size:32px;display:grid;place-items:center;box-shadow:0 3px 8px #79000c}
+.envelope:active{transform:scale(.96)}
+.envelope.shake{animation:shake .55s ease}
+@keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-8deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(5deg)}}
+button{font:inherit}
+.primary{border:0;border-radius:999px;padding:15px 30px;background:linear-gradient(#ff5542,#d40020);color:white;font-size:18px;font-weight:850;box-shadow:0 5px 0 #900016;cursor:pointer;min-width:210px}
+.primary:active{transform:translateY(3px);box-shadow:0 2px 0 #900016}
+.primary:disabled{opacity:.7;cursor:wait}
+.note{font-size:13px;color:#a14c29;margin:17px 0 0}
+.result{display:none;margin:22px auto 0;padding:20px 14px;border:2px dashed #d79b34;border-radius:18px;background:#fffaf0;animation:pop .35s ease}
+.result.show{display:block}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+.result .amount{font-size:clamp(32px,8vw,48px);font-weight:950;color:#c40020;margin:7px 0}
+.result .wish{color:#87331c;line-height:1.5}
+.secondary{margin-top:14px;border:1px solid #b72b22;border-radius:30px;background:#fff;color:#9b101b;padding:10px 20px;font-weight:750;cursor:pointer}
+footer{font-size:12px;color:#ffdda0;margin-top:24px}
+.spark{position:fixed;pointer-events:none;font-size:20px;animation:fly 1.2s ease-out forwards;z-index:5}
+@keyframes fly{to{transform:translate(var(--x),-150px) rotate(240deg);opacity:0}}
+@media(max-width:420px){.wrap{padding-top:20px}.game{border-radius:22px}.envelope{height:135px}.primary{width:100%}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top">✦ XUÂN ĐINH MÙI 2027 ✦</div>
+  <div class="decor" aria-hidden="true">🌸 🧧 🌼</div>
+  <h1>Chúc Mừng<br>Năm Mới!</h1>
+  <p class="sub">Bình an · May mắn · Vạn sự như ý</p>
+
+  <section class="game">
+    <h2>🎊 Bốc Lì Xì May Mắn 🎊</h2>
+    <p class="hint" id="hint">Chạm vào phong bao để nhận lộc đầu năm nhé!</p>
+    <button class="envelope" id="envelope" aria-label="Mở phong bao lì xì"><span>福</span></button>
+    <button class="primary" id="draw">BỐC LÌ XÌ NGAY</button>
+
+    <div class="result" id="result" aria-live="polite">
+      <div style="font-size:28px">🎉 Chúc mừng bạn! 🎉</div>
+      <div>Bạn nhận được</div>
+      <div class="amount" id="amount">50.000 VNĐ</div>
+      <div class="wish" id="wish">Chúc bạn năm mới An Khang – Thịnh Vượng!</div>
+      <button class="secondary" id="again">Bốc thêm lần nữa</button>
+    </div>
+    <p class="note">Lì xì may mắn mang tính trò chơi vui vẻ đầu xuân ❤️</p>
+  </section>
+  <footer>© 2027 · Chúc bạn và gia đình một năm mới thật nhiều niềm vui!</footer>
+</main>
+<script>
+/*
+=========================================================
+CẤU HÌNH TỶ LỆ LÌ XÌ - CHỈNH CÁC SỐ Ở ĐÂY
+- probability là trọng số/tỷ lệ tương đối.
+- Ví dụ 50, 30, 15, 5 tương ứng 50%, 30%, 15%, 5%.
+- Tổng probability nên bằng 100 để dễ theo dõi.
+- Có thể đổi thành 70, 20, 8, 2 hoặc tỷ lệ bạn muốn.
+=========================================================
+*/
+const LIXI_CONFIG = [
+  { amount: 10000,  probability: 70 },
+  { amount: 20000,  probability: 20 },
+  { amount: 50000,  probability: 8 },
+  { amount: 100000, probability: 2 }
+];
+const wishes = [
+  "Chúc bạn năm mới An Khang – Thịnh Vượng!",
+  "Chúc bạn sức khỏe dồi dào, vạn sự như ý!",
+  "Chúc năm mới tài lộc đầy nhà, niềm vui đầy tim!",
+  "Chúc bạn học tập, công việc đều thuận buồm xuôi gió!",
+  "Chúc bạn luôn bình an và gặp nhiều may mắn!"
+];
+
+function validateConfig() {
+  if (!Array.isArray(LIXI_CONFIG) || LIXI_CONFIG.length === 0) {
+    throw new Error("Bạn cần khai báo ít nhất một mức lì xì.");
+  }
+  for (const item of LIXI_CONFIG) {
+    if (!Number.isFinite(item.amount) || item.amount <= 0 ||
+        !Number.isFinite(item.probability) || item.probability < 0) {
+      throw new Error("Mức tiền phải lớn hơn 0 và tỷ lệ không được âm.");
+    }
+  }
+  if (LIXI_CONFIG.reduce((sum, item) => sum + item.probability, 0) <= 0) {
+    throw new Error("Tổng tỷ lệ lì xì phải lớn hơn 0.");
+  }
+}
+
+function pickPrize() {
+  validateConfig();
+  const total = LIXI_CONFIG.reduce((sum, item) => sum + item.probability, 0);
+  let random = Math.random() * total;
+  for (const item of LIXI_CONFIG) {
+    random -= item.probability;
+    if (random < 0) return item.amount;
+  }
+  return LIXI_CONFIG[LIXI_CONFIG.length - 1].amount;
+}
+
+const envelope = document.getElementById('envelope');
+const draw = document.getElementById('draw');
+const result = document.getElementById('result');
+const amount = document.getElementById('amount');
+const hint = document.getElementById('hint');
+let busy = false;
+
+function money(n) {
+  return n.toLocaleString('vi-VN') + ' VNĐ';
+}
+function confetti() {
+  const symbols = ['✨','🌸','🪙','🎊','💛'];
+  for (let i = 0; i < 24; i++) {
+    const s = document.createElement('span');
+    s.className = 'spark';
+    s.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    s.style.left = (10 + Math.random() * 80) + 'vw';
+    s.style.top = (45 + Math.random() * 35) + 'vh';
+    s.style.setProperty('--x', (Math.random() * 220 - 110) + 'px');
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 1300);
+  }
+}
+function openEnvelope() {
+  if (busy) return;
+  busy = true;
+  envelope.classList.remove('shake');
+  void envelope.offsetWidth;
+  envelope.classList.add('shake');
+  draw.disabled = true;
+  draw.textContent = 'ĐANG MỞ LÌ XÌ...';
+  hint.textContent = 'Một chút may mắn đang đến với bạn...';
+
+  setTimeout(() => {
+    try {
+      amount.textContent = money(pickPrize());
+      document.getElementById('wish').textContent =
+        wishes[Math.floor(Math.random() * wishes.length)];
+      result.classList.add('show');
+      confetti();
+      hint.textContent = 'Chúc mừng lộc may mắn của bạn!';
+    } catch (error) {
+      hint.textContent = error.message;
+    }
+    draw.disabled = false;
+    draw.textContent = 'BỐC LÌ XÌ NGAY';
+    busy = false;
+  }, 650);
+}
+draw.addEventListener('click', openEnvelope);
+envelope.addEventListener('click', openEnvelope);
+document.getElementById('again').addEventListener('click', () => {
+  result.classList.remove('show');
+  hint.textContent = 'Chạm vào phong bao để nhận lộc đầu năm nhé!';
+  openEnvelope();
+});
+</script>
+</body>
+</html>
